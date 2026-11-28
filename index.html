@@ -92,7 +92,7 @@
     <strong>入力のビュー</strong>は、素材そのものを時間の方向から確かめる画面です。トップ画面の入力映像の右下のボタン、または編集画面に並べた入力映像の右下のボタンで開きます。
     <strong>入力映像・X–T 断面・Y–T 断面・入力の立体グラフ</strong>が並びます。断面は、入力映像の上の線の位置で素材を時間の方向に切った絵です（X–T は水色の横の線、Y–T は黄色の縦の線の位置）。線をドラッグすると切る位置が変わり、断面の緑の線が入力の再生位置です。ビューを押すと大きくなり、断面を大きくすると切る位置のスライダーが下に出ます。
     スライダーの右の<strong>「斜め」</strong>を入れると、切る線の位置を読み込んだ範囲の<strong>始め</strong>と<strong>終わり</strong>で別々に決められます（X–T は「Y 始め・Y 終わり」、Y–T は「X 始め・X 終わり」）。線は時間とともに動き、素材の箱を斜めに切る断面になります。スライダーを動かしている間は、断面の下に入力の立体グラフが同じ大きさで並び、切っている面にその断面の絵が貼られます。斜めの断面も「マップに適応」できます。
-    断面の下の<strong>「マップに適応」</strong>（マップの絵に下向きの矢印のアイコン）を押すと、その断面をそのまま出力に映す時間マップと空間マップに置き換えて、トップ画面に戻ります。断面に見えていた「時間の方向に切った絵」が、そのまま出力になります（出力は動かない 1 枚の絵になるので、書き出しは静止画になります）。iPhone では、断面を大きくしたときに出ます。
+    断面の下の<strong>「マップに適応」</strong>（マップの絵に下向きの矢印のアイコン）を押すと、その断面をそのまま出力に映す時間マップと空間マップに置き換えて、トップ画面に戻ります。画面の上にしばらく出る<strong>「取り消す」</strong>で、2 枚とも適応する前に戻せます。断面に見えていた「時間の方向に切った絵」が、そのまま出力になります（出力は動かない 1 枚の絵になるので、書き出しは静止画になります）。iPhone では、断面を大きくしたときに出ます。
     入力の立体グラフを押して大きくすると、下にルックとキーイングの操作が出ます。
     いちばん下のバーで使用範囲を決めます。その下に読み込みの情報（GPU 上の映像の大きさ・fps）が出て、押すと読み込みの設定を開けます。
     入力映像の左上のボタン<img class="ui" src="icons/dock_load.svg" alt="">を押すと、別の動画（写真ライブラリ・ファイル）やライブカメラへの切り替えと、読み込みの設定ができます。素材を替えても、編集したマップはそのまま保たれます。その下のボタンで<strong>映像を安定させる</strong>を切り替えられます。
@@ -167,9 +167,22 @@
     <p>
     いちばん下の列の左端（iPhone を横にしたときは右の列のいちばん下）の<strong>取り消す</strong><img class="ui" src="icons/undo.svg" alt="">で、ひとつ前の状態に戻せます。押すたびに 1 手順ずつ戻り、
     ストロークだけでなく塗りつぶしやグラデーション生成など、どの方法での変更もさかのぼれます
-    （スライダーは指を離すまでが 1 手順）。取り消したあとは、隣に<strong>やり直す</strong>が出ます。長押しすると「デフォルトの状態に戻す」が出ます。
+    （スライダーは指を離すまでが 1 手順）。「マップに適応」や時間＋空間の塗りのように時間マップと空間マップを一度に書き換えた操作は、1 回で 2 枚とも戻ります。取り消したあとは、隣に<strong>やり直す</strong>が出ます。長押しすると「デフォルトの状態に戻す」が出ます。
     手順はマップごとに最大 30 まで覚えていて、アプリを終了すると消えます。
     </p>
+    <p>
+    <strong>ノイズ</strong><img class="ui" src="icons/noise.svg" alt="">は、マップの明るさにでたらめなゆらぎを加えます（反転・ブラー・ガンマと同じ列にあり、どの手法でも使えます）。
+    種類は<strong>ホワイト</strong>（粒ごとにくっきり変わる）と<strong>パーリン</strong>（なめらかに変わる。「重ね」で細かい模様を重ねる）、
+    かけ方は<strong>足す</strong>（既定。どこでも同じ幅で時間がずれる）と<strong>掛ける</strong>（明るい所ほど大きくずれ、黒い所は動かない）から選びます。
+    <strong>粒の大きさ</strong>は元の映像の画素で数え、1 画素からマップ全体を覆う大きさまで選べます。名前の右の鎖のボタン<img class="ui" src="icons/noise_link.svg" alt="">で縦と横を別にでき、横に長い粒や縦に長い粒も作れます（スリットでは、縦スリットの縦・横スリットの横が時間の方向です）。
+    シャッフル<img class="ui" src="icons/shuffle.svg" alt="">で別の模様にし、その下の<img class="ui" src="icons/noise_info.svg" alt="">で計算のしかたの説明を出します。
+    </p>
+    <p>
+    時間マップでノイズを最後の手順にしておくと（範囲指定なしのとき）、マップの画素ではなく、出力を描くたびに画素ごとに計算します。フル品質書き出しでは元の解像度で計算するので、4K でも粒の縁がくっきりしたままです。
+    粒の位置と値はプレビューと同じで、書き出しで振り直すことはありません（変わるのはシャッフルを押したときだけです）。
+    ノイズのあとに描く・ブラーなどで手を加えると、ノイズはマップの画素に焼き込まれ、書き出しでは粒の縁がなめらかに混ざります。
+    </p>
+    <figure class="crop"><img src="shots/v136/ja/noise.png" alt="ノイズの道具を開いた編集画面。斜めの縞の時間マップに横長の粒のノイズがかかり、下にホワイト・パーリン、足す・掛ける、ノイズの強さ、粒の横 48 px・粒の縦 6 px のスライダー、右にシャッフルと i のボタン" loading="lazy"><figcaption>ノイズ（粒の縦と横を別にしたところ）</figcaption></figure>
     <p>
     右上の<strong>表示切替</strong><img class="ui" src="icons/layout.svg" alt="">で、並べるビューを選べます。<strong>入力映像・マップ・出力映像・立体グラフ・2次元グラフ</strong>から選ぶと、出力映像がいちばん上、編集中のマップがその次に並び、行と列は画面の形に合わせて自動で決まります（最初は出力映像とマップ。iPhone は道具を出している間 4 つまで）。
     3 つ以上並べているときにパレットの道具（描画・グラデーションなどのボタンや詳しい道具）を押すと、描いているマップと出力映像が大きくなり、ほかのビューは小さく並びます。ビューを押して大きくするか、道具を隠すと元に戻ります。小さく並んだビューは名前の札だけになります。
@@ -186,7 +199,7 @@
     <strong>別の動画を読み込んでも、編集したマップは保たれます。</strong>新しい動画の縦横比に合わせて引き伸ばし、編集の手順もそのまま戻せます。編集していないマップは新しい動画に合わせた既定の形になります。既定に戻したいときは、取り消す<img class="ui" src="icons/undo.svg" alt="">の長押しか塗りつぶしの「既定」を使います。
     </p>
     <p>
-    <strong>iPhone を横にすると</strong>、左にビューだけを上下いっぱいに並べ、操作は右側にまとめます。いちばん右の列に閉じる・<strong>編集対象</strong>・パラメータ・サウンド・表示切替、その左の列に手法（描画〜塗りつぶし）と反転・ブラー・ガンマ・取り消すが並びます。
+    <strong>iPhone を横にすると</strong>、左にビューだけを上下いっぱいに並べ、操作は右側にまとめます。いちばん右の列に閉じる・<strong>編集対象</strong>・パラメータ・サウンド・表示切替、その左の列に手法（描画〜塗りつぶし）と反転・ブラー・ガンマ・ノイズ・取り消すが並びます。
     パレットやスライダーなどの詳しい道具と、パラメータ・サウンドの欄は、その左に開いているときだけ出ます。詳しい道具を × で閉じると、ビューが右まで広がります。
     詳しい道具とパラメータ・サウンドが入りきらないときは、最後に開いたほうだけを出します。縦長の映像でビューを 3 つ以上並べると、横 1 列に並びます。
     </p>
@@ -196,7 +209,7 @@
       <figure><img src="shots/v133/ja/ipad_editor.png" alt="iPad を横にした編集画面。出力映像・時間マップ・立体グラフ・入力映像を 2 段に並べ、パレットとスライダーはビューの右上、手法の並びは右下" loading="lazy"><figcaption>iPad の横向き（横長の映像）。詳しい道具はビューの右に</figcaption></figure>
     </div>
     <p>
-    マップの右上（余白があればマップの下）の<strong>範囲指定</strong><img class="ui" src="icons/edit_region.svg" alt="">を押してからマップをドラッグすると、その四角の中だけに描画・生成・塗りつぶし・ブラー・ガンマ・反転が効きます（四角は緑の破線で示し、効かない側を少し暗くします）。
+    マップの右上（余白があればマップの下）の<strong>範囲指定</strong><img class="ui" src="icons/edit_region.svg" alt="">を押してからマップをドラッグすると、その四角の中だけに描画・生成・塗りつぶし・ブラー・ガンマ・ノイズ・反転が効きます（四角は緑の破線で示し、効かない側を少し暗くします）。
     塗りつぶしのグラデーションは四角の端から端までになるので、部分ごとに違うグラデーションを置けます。隣の<strong>内外</strong><img class="ui" src="icons/edit_region_swap.svg" alt="">で四角の外側に切り替えられ、範囲指定をもう一度押すと解除します。切り分けの結果も四角の中だけに残ります（切り分けの間はボタンが出ないので、範囲の変更はほかの方法で）。
     </p>
     <figure class="crop"><img src="shots/v132/ja/edit_region.png" alt="範囲指定を右側に引き、その中だけを左→右のグラデーションで塗りつぶした画面。四角は緑の破線で、外は元のマップのまま" loading="lazy"><figcaption>四角の中だけを左→右で塗りつぶし。グラデーションは四角の端から端まで</figcaption></figure>
@@ -261,11 +274,15 @@
 
 <h3>4. 書き出す</h3>
 <p>
-画面下の<img class="ui" src="icons/dock_export.svg" alt=""><strong>「書き出し」</strong>から、結果を動画として写真ライブラリへ保存します。
+画面下の<img class="ui" src="icons/dock_export.svg" alt=""><strong>「書き出し」</strong>から、結果を動画として写真ライブラリへ保存します。書き出しを始めると出力映像が全画面になり、その上に進み具合が出て、終わるとトップ画面に戻ります。
 出力がどのコマも同じ絵になるマップ（縦スリットの「左→右」の時間マップ、断面を「マップに適応」したマップ、一色の時間マップ、速さ 0 のレートマップなど）では、ボタンが<strong>「静止画書き出し」</strong>に変わり、1 枚の静止画（PNG）として保存します。フル品質書き出しのときは、素材を読み直して元の解像度で作ります。
 長さは編集画面の「パラメータ」<img class="ui" src="icons/map_gear.svg" alt="">にある「再生時間」で調整できます（決まり方は<a href="time.html#length">時間処理の仕組み</a>で説明しています）。
 書き出しの方法は設定の「書き出し」で選びます。既定は iPhone・iPad がプレビュー書き出し、Mac がフル品質書き出しです。
 </p>
+<p>
+出力映像を全画面で見ているときは、上の段に<img class="ui" src="icons/dock_export.svg" alt=""><strong>「書き出し」</strong>（プレビュー書き出し）と<img class="ui" src="icons/export_full.svg" alt=""><strong>「フル品質」</strong>（フル品質書き出し）が並びます。設定を変えずに、押したほうの方法で 1 回書き出せます。全画面のまま進み具合が出て、終わると結果がその画面に数秒出ます。カメラから取り込んだ映像では「フル品質」は出ません。
+</p>
+<figure class="crop"><img src="shots/v136/ja/viewer_export.png" alt="出力映像の全画面表示の上の段。左に「編集」、右に「書き出し」「フル品質」「表示切替」と閉じるのボタン" loading="lazy"><figcaption>全画面表示の上の段の「書き出し」と「フル品質」</figcaption></figure>
 <figure class="crop"><img src="shots/v132/ja/top_still.png" alt="縦スリットで左→右の時間マップにしたトップ画面。立体グラフの面が斜めの板のまま動かず、下のメニューの書き出しが「静止画書き出し」になっている" loading="lazy"><figcaption>出力が動かないマップでは「静止画書き出し」に</figcaption></figure>
 <ul>
   <li><strong>プレビュー書き出し</strong> — 読み込んだ映像から書き出します。解像度は「映像の読み込み」で選んだものになります。</li>
@@ -653,7 +670,7 @@ A slanted slice works with <strong>Apply to maps</strong> too.
 <p>
 <strong>Apply to maps</strong>, under a slice (an icon of a map with a downward arrow), replaces the time map and the
 space map with ones that put that slice straight into the output, and returns to the main screen: the picture you saw
-in the slice becomes the output. Because that output no longer moves, it is exported as a still image. On iPhone the
+in the slice becomes the output. Tap <strong>Undo</strong> in the notice at the top of the screen to put both maps back. Because that output no longer moves, it is exported as a still image. On iPhone the
 button appears once the slice is enlarged. Tap the Input 3D plot to enlarge it and its look and keying controls
 appear underneath.
 </p>
@@ -747,7 +764,7 @@ mode is explained in <a href="time.html#volume-en">How time processing works</a>
     right that closes the editor. The method buttons sit at the bottom right, each with its name underneath. The <strong>Editing</strong> menu at the top left picks the time map or the rate map, and can add the space map alongside. The green circle left of its name marks the map being edited; with two selected the two circles overlap, the one you are editing in front. In the panes, a green label and a green frame mark the map being edited. On iPhone the two share one pane and <strong>Time | Space</strong> at the top right of the map switches between them, even when the pane is small; on iPad and the Mac they sit side by side and a tap on the other map or its name switches to it. With Draw selected you can simply draw on either map, and the one you draw on becomes the map being edited. Switching leaves the panes where they are. The menu under the map&rsquo;s name chooses between the two (<strong>Combine into one pane</strong>, <strong>Show time and space side by side</strong>). The editor opens with both whenever the space map has already been edited. On the main screen, the map&rsquo;s name reads <strong>Time + Space</strong> once both have been edited, with the one on show brighter. Nothing needs saving &mdash; the map is already applied.
     </p>
     <p>
-    <strong>On iPhone in landscape</strong> the panes take the full height on the left and the controls gather on the right. The rightmost column holds X, <strong>Editing</strong>, Params, Sound and View; the column beside it holds the methods (Draw to Fill) followed by Invert, Blur, Gamma and Undo.
+    <strong>On iPhone in landscape</strong> the panes take the full height on the left and the controls gather on the right. The rightmost column holds X, <strong>Editing</strong>, Params, Sound and View; the column beside it holds the methods (Draw to Fill) followed by Invert, Blur, Gamma, Noise and Undo.
     The detailed tools such as the palette and sliders, and the Params and Sound panels, appear to their left only while open. Close the detailed tools with X and the panes stretch to the right.
     When the detailed tools and Params or Sound don&rsquo;t fit together, only the one you opened last is shown. Portrait videos line up in one row with three or more panes.
     </p>
@@ -757,7 +774,7 @@ mode is explained in <a href="time.html#volume-en">How time processing works</a>
       <figure><img src="shots/v133/en/ipad_editor.png" alt="The editor on iPad in landscape: Output, Time map, 3D plot and Input in two rows, the palette and sliders to the right of the panes, the methods at the bottom right" loading="lazy"><figcaption>iPad in landscape (landscape video): the detailed tools sit right of the panes</figcaption></figure>
     </div>
     <p>
-    <strong>Region</strong> <img class="ui" src="icons/edit_region.svg" alt=""> at the top right of the map (below it when there is room) limits your edits to a rectangle: tap it, then drag on the map. Draw, Gradient, Fill, Blur, Gamma, Invert and From motion then act only inside it (shown as a green dashed rectangle, with the other side slightly darkened). A Fill gradient runs from one edge of the rectangle to the other, so different parts of the map can carry different gradients. <strong>In/Out</strong> <img class="ui" src="icons/edit_region_swap.svg" alt=""> beside it swaps to the outside of the rectangle; tap Region again to clear it. Cut &amp; slide keeps its result inside the region as well (its buttons are hidden while cutting, so change the region from another method).
+    <strong>Region</strong> <img class="ui" src="icons/edit_region.svg" alt=""> at the top right of the map (below it when there is room) limits your edits to a rectangle: tap it, then drag on the map. Draw, Gradient, Fill, Blur, Gamma, Noise, Invert and From motion then act only inside it (shown as a green dashed rectangle, with the other side slightly darkened). A Fill gradient runs from one edge of the rectangle to the other, so different parts of the map can carry different gradients. <strong>In/Out</strong> <img class="ui" src="icons/edit_region_swap.svg" alt=""> beside it swaps to the outside of the rectangle; tap Region again to clear it. Cut &amp; slide keeps its result inside the region as well (its buttons are hidden while cutting, so change the region from another method).
     </p>
     <figure class="crop"><img src="shots/v132/en/edit_region.png" alt="A region drawn on the right with a left-to-right fill inside it; the rectangle is a green dashed line and the map outside is unchanged" loading="lazy"><figcaption>A left-to-right fill inside the rectangle: the gradient runs from edge to edge of it</figcaption></figure>
     <p>
@@ -789,8 +806,8 @@ mode is explained in <a href="time.html#volume-en">How time processing works</a>
 <h3>4. Exporting your first result</h3>
 <p>
 Tap <img class="ui" src="icons/dock_export.svg" alt=""> <strong>Export</strong>. Exactly what the Output view is showing is written out as an H.264 .mp4 with its
-audio and saved to your photo library, with a progress bar over the output while it works &mdash; leave the
-app open until it finishes. The length follows the map and mode (for a time map, the seconds in the range in
+audio and saved to your photo library. The output fills the screen with a progress bar over it while it works &mdash; leave the
+app open until it finishes &mdash; and you return to the main screen when it is done. The length follows the map and mode (for a time map, the seconds in the range in
 use) and the <strong>Duration</strong> slider in the editor&rsquo;s <strong>Parameters</strong> panel (<strong>Params</strong>
 icon). Settings shows the resulting <strong>Export length</strong> next to <strong>Frame rate</strong> under
 <strong>Export</strong>, while <strong>Include audio</strong> sits under <strong>Export options</strong>. The video is written at the <strong>Resolution</strong>
@@ -802,6 +819,13 @@ slice applied with <strong>Apply to maps</strong>, a solid time map, a rate map 
 <strong>Export still</strong> and saves one still image (PNG) instead. With Full-quality export the still is made from
 the source file at its original resolution.
 </p>
+<p>
+While you watch the output full screen, the top row carries <img class="ui" src="icons/dock_export.svg" alt=""> <strong>Export</strong>
+(a Preview export) and <img class="ui" src="icons/export_full.svg" alt=""> <strong>Full quality</strong> (a Full-quality export).
+Either one exports once by that method without changing the setting; the progress shows on the full-screen view, and the
+result appears there for a few seconds when it finishes. Full quality is not offered for footage captured from the camera.
+</p>
+<figure class="crop"><img src="shots/v136/en/viewer_export.png" alt="The top row of the full-screen output view: Edit on the left, and Export, Full quality, View and close on the right" loading="lazy"><figcaption>Export and Full quality at the top of the full-screen view</figcaption></figure>
 <figure class="crop"><img src="shots/v132/en/top_still.png" alt="The main screen with a Left to right time map under a vertical slit: the surface in the 3D plot is a tilted plane that does not move, and the bottom bar reads Export still" loading="lazy"><figcaption>When the output stands still, the button reads Export still</figcaption></figure>
 
 <h2 id="maps-en">Maps and modes</h2>
@@ -967,7 +991,7 @@ in, and the live preview all stay as they were. The caption just above the tools
 and white mean for the current map and mode, so it is worth reading again after any change of mode or parameter.
 </p>
 <p>
-At the left of the bottom row, these tools work in every method: <strong>Undo</strong> <img class="ui" src="icons/undo.svg" alt=""> (and <strong>Redo</strong> once you have undone something), <strong>Invert</strong> <img class="ui" src="icons/invert.svg" alt="">, <strong>Blur</strong> <img class="ui" src="icons/blur.svg" alt=""> and <strong>Gamma</strong> <img class="ui" src="icons/gamma.svg" alt="">. Invert swaps the map&rsquo;s dark and light as one step each tap.
+At the left of the bottom row, these tools work in every method: <strong>Undo</strong> <img class="ui" src="icons/undo.svg" alt=""> (and <strong>Redo</strong> once you have undone something), <strong>Invert</strong> <img class="ui" src="icons/invert.svg" alt="">, <strong>Blur</strong> <img class="ui" src="icons/blur.svg" alt="">, <strong>Gamma</strong> <img class="ui" src="icons/gamma.svg" alt=""> and <strong>Noise</strong> <img class="ui" src="icons/noise.svg" alt="">. Invert swaps the map&rsquo;s dark and light as one step each tap. An operation that rewrites the time map and the space map together, such as Apply to maps or a Time + Space fill, is undone in one step for both.
 Blur and Gamma open a slider that works on the map as it was when you opened it; what you change counts as one step,
 and it is committed when you close the slider, start a stroke, undo or switch method. Tapping Invert, Blur or
 Gamma deselects any other method (Gradient, Fill, From motion, Cut &amp; slide) and switches to Draw; the pen
@@ -975,6 +999,24 @@ tools can stay open alongside. Undo and Redo in Gradient or Cut &amp; slide, whi
 started, likewise finish that method first, so the change is not rebuilt away. Gradient and From motion also carry a clockwise <strong>refresh</strong> button <img class="ui" src="icons/wave_refresh.svg" alt=""> that re-runs the generation. Outside Draw and Cut &amp; slide, a drag on
 the preview scrubs the playhead.
 </p>
+<p>
+<strong>Noise</strong> <img class="ui" src="icons/noise.svg" alt=""> adds random variation to the map&rsquo;s brightness. Choose <strong>White</strong>
+(each grain changes sharply) or <strong>Perlin</strong> (changes smoothly; <strong>Octaves</strong> layers finer detail), and
+<strong>Add</strong> (the default: time shifts by the same amount everywhere) or <strong>Multiply</strong> (brighter areas shift
+more, black areas do not move). <strong>Grain</strong> is measured in pixels of the original video and goes from 1 pixel up to
+the whole map. The link button <img class="ui" src="icons/noise_link.svg" alt=""> beside its name sets width and height
+separately, for long horizontal or vertical grains (under a slit, the time direction is the map&rsquo;s height for a vertical
+slit and its width for a horizontal one). <strong>Shuffle</strong> <img class="ui" src="icons/shuffle.svg" alt=""> picks another
+pattern, and <img class="ui" src="icons/noise_info.svg" alt=""> below it explains how noise is calculated.
+</p>
+<p>
+When noise is the last step on a time map (with no Region set), it is not stored in the map&rsquo;s pixels but calculated for
+each output pixel whenever a frame is drawn, so a Full-quality export calculates it at the original resolution and the grain
+edges stay sharp even in 4K. The grain positions and values are the same as in the preview; exporting never re-rolls them,
+only Shuffle does. If you draw, blur or otherwise edit the map after the noise, the noise is baked into the map&rsquo;s pixels
+and its edges blend smoothly in the export.
+</p>
+<figure class="crop"><img src="shots/v136/en/noise.png" alt="The editor with the Noise tool open: a diagonal striped time map covered in wide grains, and below it White and Perlin, Add and Multiply, the noise amount, Grain W 48 px and Grain H 6 px, with Shuffle and i buttons on the right" loading="lazy"><figcaption>Noise, with grain width and height set separately</figcaption></figure>
 <p>
 The <strong>View</strong> menu <img class="ui" src="icons/layout.svg" alt=""> at the top right of the editor chooses the panes: <strong>Input</strong>,
 the maps, <strong>Output</strong>, <strong>3D plot</strong> and <strong>2D plot</strong>. The output comes first and the
