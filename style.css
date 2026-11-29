@@ -139,3 +139,12 @@ figure.clip figcaption { margin-top:6px; font-size:.8rem; line-height:1.5; }
 @media (min-width:1180px) {
   .pair { grid-template-columns:minmax(0,1fr) 300px; gap:10px 36px; }
 }
+
+/* 使い方ガイド（PDF）へのリンク */
+a.pdfcard { display:grid; grid-template-columns:200px minmax(0,1fr); gap:18px; align-items:center; margin:18px 0 30px; padding:14px;
+  border:1px solid var(--line); border-radius:14px; text-decoration:none; background:rgba(128,128,128,.06); line-height:1.6; font-size:.92rem; }
+a.pdfcard:hover { background:rgba(128,128,128,.12); }
+a.pdfcard img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); display:block; }
+a.pdfcard strong { font-size:1.05em; }
+a.pdfcard em { font-style:normal; color:var(--muted); font-size:.9em; }
+@media (max-width:560px) { a.pdfcard { grid-template-columns:120px minmax(0,1fr); gap:12px; } }
