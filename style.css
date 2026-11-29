@@ -135,6 +135,11 @@ figure.clip figcaption { margin-top:6px; font-size:.8rem; line-height:1.5; }
 @media (max-width:700px) {
   .pair { grid-template-columns:minmax(0,1fr); }
   .pair > figure.clip, .pair > .ps { max-width:420px; }
+  /* スマホ：並べる切り抜きは 2 列にして、縦に長く続かないようにする */
+  .pair > .ps, .clips { grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 10px; }
+  .pair > .ps > :only-child { grid-column:1 / -1; }
+  .pair > .ps, .clips { max-width:none; }
+  .pair > .ps figcaption, .clips figcaption { font-size:.72rem; }
 }
 @media (min-width:1180px) {
   .pair { grid-template-columns:minmax(0,1fr) 300px; gap:10px 36px; }
@@ -147,4 +152,4 @@ a.pdfcard:hover { background:rgba(128,128,128,.12); }
 a.pdfcard img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); display:block; }
 a.pdfcard strong { font-size:1.05em; }
 a.pdfcard em { font-style:normal; color:var(--muted); font-size:.9em; }
-@media (max-width:560px) { a.pdfcard { grid-template-columns:120px minmax(0,1fr); gap:12px; } }
+@media (max-width:560px) { a.pdfcard { grid-template-columns:104px minmax(0,1fr); gap:12px; padding:12px; font-size:.86rem; } }
