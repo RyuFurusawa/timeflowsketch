@@ -67,6 +67,7 @@
         subs.forEach(function (h3) {
           if (!h3.id) h3.id = h.id + '-' + (sub.children.length + 1);
           var sli = document.createElement('li');
+          if (h3.classList.contains('sub')) sli.className = 'sub2';  // 番号付きの節の中の小節は一段下げる
           var sa = document.createElement('a');
           sa.href = '#' + h3.id;
           sa.textContent = label(h3);
