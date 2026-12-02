@@ -174,3 +174,12 @@ a.pdfcard img { width:100%; height:auto; border-radius:8px; border:1px solid var
 a.pdfcard strong { font-size:1.05em; }
 a.pdfcard em { font-style:normal; color:var(--muted); font-size:.9em; }
 @media (max-width:560px) { a.pdfcard { grid-template-columns:104px minmax(0,1fr); gap:12px; padding:12px; font-size:.86rem; } }
+
+/* 画面全体の写真（番号付きのトップ画面、入力のビュー）。中央に、縦は画面に収まる大きさで */
+figure.full { margin:20px 0 28px; text-align:center; }
+figure.full img { display:inline-block; width:auto; max-width:100%; max-height:min(86vh, 900px); border:0; border-radius:14px; }
+figure.full figcaption { text-align:center; }
+/* 写真の番号と対応する、本文の丸数字 */
+.num { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; margin:0 .25em 0 .1em;
+  border-radius:50%; background:#ff5c38; color:#fff; font-size:.78em; font-weight:700; line-height:1; vertical-align:.12em;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
