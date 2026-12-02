@@ -183,3 +183,25 @@ figure.full figcaption { text-align:center; }
 .num { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; margin:0 .25em 0 .1em;
   border-radius:50%; background:#ff5c38; color:#fff; font-size:.78em; font-weight:700; line-height:1; vertical-align:.12em;
   font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+
+/* 編集画面の番号の一覧（2 列） */
+ol.legend { columns:2; column-gap:32px; margin:0 0 32px; padding-left:1.6em; font-size:.92rem; line-height:1.6; }
+ol.legend li { margin:0 0 6px; break-inside:avoid; }
+ol.legend li::marker { color:#ff5c38; font-weight:700; }
+@media (max-width:560px) { ol.legend { columns:1; } }
+
+/* 3 つのマップ（冊子 5 ページと同じ並び） */
+.mapno { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; margin-right:.4em; border-radius:6px;
+  background:var(--fg); color:var(--bg); font-size:.85em; font-weight:800; vertical-align:.08em; }
+h4:has(.mapno)::before { display:none; }
+p.ex { padding:10px 14px; border-radius:10px; background:rgba(128,128,128,.09); }
+.exlab { display:inline-block; margin-right:.6em; padding:0 .6em; border-radius:999px; background:var(--fg); color:var(--bg); font-size:.78em; font-weight:700; }
+p.or { margin:6px 0; text-align:center; color:var(--muted); font-weight:700; letter-spacing:.2em; }
+figure.clip.tall img { aspect-ratio:auto; object-fit:contain; max-width:230px; margin:0 auto; display:block; }
+figure.clip.tall figcaption { text-align:center; }
+.seqgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.seqgrid .sh { font-size:.75rem; font-weight:700; color:var(--muted); text-align:center; }
+.seqgrid .sc { position:relative; display:block; }
+.seqgrid img { width:100%; height:auto; display:block; border-radius:6px; border:1px solid var(--line); }
+.seqgrid i { position:absolute; left:4px; bottom:4px; font-style:normal; font-size:.7rem; font-weight:700; color:#fff; background:rgba(0,0,0,.65); padding:1px 6px; border-radius:999px; }
+.seqgrid i b { color:#ff5c38; margin-right:3px; }

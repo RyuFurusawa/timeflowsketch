@@ -181,7 +181,12 @@
 
 <h3>3. マップを描く</h3>
 
-<figure class="guide"><a href="shots/guide/editor_ja.jpg"><img src="shots/guide/editor_ja.jpg" alt="編集画面の各部の名前を赤い線で示した図。上から編集対象・パラメータ・サウンド・表示切替のボタン、結果の映像、マップ、マップの名前と範囲指定・ルック、筆の色とスライダー、手法のボタン" loading="lazy"></a><figcaption>編集画面（押すと大きく開きます）</figcaption></figure>
+<figure class="full"><a href="shots/full/ja/editor_numbered.jpg"><img src="shots/full/ja/editor_numbered.jpg" width="825" height="1401" alt="編集画面に 1 から 12 の番号を振った図" loading="lazy"></a><figcaption>編集画面。番号は下の一覧と本文に対応します</figcaption></figure>
+<ol class="legend">
+  <li>編集対象と適用モード</li><li>パラメータ</li><li>サウンド</li><li>表示切替</li>
+  <li>閉じる（トップ画面へ）</li><li>並べたビュー（出力映像・立体グラフなど）</li><li>編集しているマップ（緑の札）</li><li>範囲指定</li>
+  <li>ルック</li><li>選んだ編集モードの調整パネル</li><li>共通の道具（取り消す・反転・ブラー・ガンマ・ノイズ）</li><li>編集モード（描画・グラデーション・モーション・切り分け・塗りつぶし）</li>
+</ol>
 
 <p class="s">
 マップ画像の右下にある鉛筆アイコン<img class="ui" src="icons/map_edit.svg" alt="">、出力映像のタップ、または画面下の<img class="ui" src="icons/dock_edit.svg" alt=""><strong>「編集」</strong>から編集画面に入ります。
@@ -209,17 +214,60 @@
 
 <h3 class="sub">3 つのマップ</h3>
 
-<h4>明るさの意味</h4>
-<p class="s">明るさの意味はマップの種類で変わります。</p>
-<ul>
-  <li><strong>時間マップ</strong>（起動時は時間マップ・縦スリット）— 黒いところが使用範囲の始まり、白いところが終わりの瞬間を映します。最初のマップは上が黒・下が白のグラデーションで、これが通常の再生です。マップの縦方向が出力の時間なので、描いたところは赤い線がそこを通るときに、その列が映す瞬間を変えます</li>
-  <li><strong>レートマップ</strong> —（既定の設定なら）黒が停止、白が順再生で、グレーはその間の半分の速さです。「パラメータ」のパネルの右上の「逆再生あり」を押すと、黒が逆再生、グレーが停止、白が順再生になり、「既定に戻す」で元に戻ります</li>
-</ul>
+<p class="s">
+時間マップとレートマップは、<strong>どちらか一方</strong>を編集します。空間マップは、そのどちらとも一緒に選べます。
+空間マップは複雑になりやすいので、慣れてから編集してみるとよいでしょう。
+</p>
 <p class="s">いまの設定での意味はツールの上に表示され、映像に結果がその場で反映されるので、描きながら確かめられます。</p>
+
+<div class="pair">
+  <div class="pt">
+    <h4><span class="mapno">1</span>時間マップ — どの瞬間を映すか</h4>
+    <p><strong>黒＝素材の始まり、白＝終わり</strong>。使う長さは、入力映像の下のバー（使用範囲）で決めます。</p>
+    <p>起動時は時間マップ・縦スリットです。最初のマップは上が黒・下が白のグラデーションで、これが通常の再生です。マップの縦方向が出力の時間なので、描いたところは赤い線がそこを通るときに、その列が映す瞬間を変えます。</p>
+    <p class="ex"><span class="exlab">操作例</span><strong>塗りつぶしの左→右</strong><br>
+    縦スリットで、マップの左下の塗りつぶし（ペンキの缶）から<strong>左→右</strong>を選んだところ。左の列ほど素材の始まり、右の列ほど終わりの瞬間が映り、14 秒のあいだ歩いた猫が、横に長く伸びた 1 枚の絵になります。この形は出力が動かないので、メニューは「<strong>静止画書き出し</strong>」になります。</p>
+  </div>
+  <figure class="clip tall"><img src="shots/maps/ja/ex_time.jpg" width="506" height="1099" alt="左→右のグラデーションの時間マップと、横に長く伸びた猫の出力映像" loading="lazy"><figcaption>塗りつぶしの左→右</figcaption></figure>
+</div>
+
+<p class="or">または</p>
+
+<div class="pair">
+  <div class="pt">
+    <h4><span class="mapno">2</span>レートマップ — どの速さで進むか</h4>
+    <p><strong>黒＝停止（0）、グレー＝半分の速さ（0.5）、白＝順再生（1.0）</strong>（既定の設定のとき）。</p>
+    <p>「パラメータ」のパネルの右上の「逆再生あり」を押すと、黒が逆再生、グレーが停止、白が順再生になり、「既定に戻す」で元に戻ります。</p>
+    <p class="ex"><span class="exlab">操作例</span><strong>描いたところだけ時間が進む</strong><br>
+    サーフェスで、塗りつぶしの<strong>黒一色</strong>にすると、映像は止まります。その上から<strong>描画</strong>の白（強さ最大）で描くと、描いたところだけ時間が進みます。最後に<strong>ブラー</strong>でぼかすと、境目がなだらかになり、画面全体になじみます。</p>
+  </div>
+  <figure class="clip seq">
+    <div class="seqgrid">
+      <span class="sh">マップ</span><span class="sh">出力映像</span>
+      <span class="sc"><img src="shots/maps/rate_m1.jpg" width="400" height="300" alt="黒一色のレートマップ" loading="lazy"><i><b>1</b>黒一色</i></span><span class="sc"><img src="shots/maps/rate_o1.jpg" width="400" height="300" alt="止まった出力映像" loading="lazy"></span>
+      <span class="sc"><img src="shots/maps/rate_m2.jpg" width="400" height="300" alt="黒の上に白で描いたレートマップ" loading="lazy"><i><b>2</b>白で描く</i></span><span class="sc"><img src="shots/maps/rate_o2.jpg" width="400" height="300" alt="描いたところだけ動く出力映像" loading="lazy"></span>
+      <span class="sc"><img src="shots/maps/rate_m3.jpg" width="400" height="300" alt="ぼかしたレートマップ" loading="lazy"><i><b>3</b>ぼかす</i></span><span class="sc"><img src="shots/maps/rate_o3.jpg" width="400" height="300" alt="境目がなじんだ出力映像" loading="lazy"></span>
+    </div>
+    <figcaption>描いたところだけ時間が進む</figcaption>
+  </figure>
+</div>
+
+<div class="pair">
+  <div class="pt">
+    <h4><span class="mapno">3</span>空間マップ — 画面のどの位置から絵を取るか</h4>
+    <p>時間マップ・レートマップの<strong>どちらとも一緒に</strong>選べます。</p>
+    <p class="ex"><span class="exlab">操作例</span><strong>首を伸ばす</strong><br>
+    横スリットで、<strong>切り分け</strong>の<strong>直線</strong>で顎のすぐ下を切り、下側（体）を下へドラッグして「確定」。首のあたりの行が引き伸ばされ、首が伸びます。</p>
+    <p>線は<strong>自由曲線</strong>・<strong>直線</strong>・<strong>多角形</strong>から選べます。切ったあとは、角のつまみで変形、2 本指で拡大・縮小もできます。戻すときは、塗りつぶしの<strong>上→下</strong>を押します。</p>
+  </div>
+  <figure class="clip tall"><img src="shots/maps/ja/ex_space.jpg" width="506" height="1099" alt="切り分けで顎の下を切って下へずらした空間マップと、首が伸びた出力映像" loading="lazy"><figcaption>切り分けで首を伸ばす</figcaption></figure>
+</div>
+
+<p class="note">塗りつぶしで形を決めてから、上から描き足すのが早道です。別の動画を読み込んでも、編集したマップは保たれます。</p>
 
 <h4>マップの見え方（ルック）</h4>
 <p class="s">
-マップの右上にある目のボタン<img class="ui" src="icons/eye.svg" alt="">（編集画面では<strong>「ルック」</strong>）で、マップの見え方を変えられます。見え方が変わるだけで、マップの中身は変わりません。目のボタンはトップ画面と編集画面のマップにあり、編集画面では余白があれば、マップの名前とともに絵の外に出ます。
+マップの右上にある目のボタン<img class="ui" src="icons/eye.svg" alt="">（編集画面では<span class="num">9</span><strong>「ルック」</strong>）で、マップの見え方を変えられます。見え方が変わるだけで、マップの中身は変わりません。目のボタンはトップ画面と編集画面のマップにあり、編集画面では余白があれば、マップの名前とともに絵の外に出ます。
 </p>
 <div class="pair">
   <div class="pt">
@@ -257,7 +305,7 @@
 <h3 class="sub">多様な編集方法</h3>
 <div class="pair">
   <div class="pt">
-    <p>いちばん下の列の右側に並ぶボタンで、マップの作り方を切り替えられます。押すとその方法の道具が上に出ます。左から順に、</p>
+    <p>いちばん下の列の右側に並ぶボタン<span class="num">12</span>で、マップの作り方を切り替えられます。押すとその方法の道具<span class="num">10</span>が上に出ます。左から順に、</p>
     <ul>
       <li><strong>描画</strong><img class="ui" src="icons/draw.svg" alt=""></li>
       <li><strong>グラデーション生成</strong><img class="ui" src="icons/gradient.svg" alt=""> — 規則的な縞模様を作ります</li>
@@ -345,7 +393,7 @@
 <div class="pair">
   <div class="pt">
     <h4>取り消す・やり直す</h4>
-    <p>いちばん下の列の左端（iPhone を横にしたときは右の列のいちばん下）の<strong>取り消す</strong><img class="ui" src="icons/undo.svg" alt="">で、ひとつ前の状態に戻せます。</p>
+    <p>いちばん下の列の左端（iPhone を横にしたときは右の列のいちばん下）の<span class="num">11</span><strong>取り消す</strong><img class="ui" src="icons/undo.svg" alt="">で、ひとつ前の状態に戻せます。</p>
     <ul>
       <li>押すたびに 1 手順ずつ戻ります。ストロークだけでなく塗りつぶしやグラデーション生成など、どの方法での変更もさかのぼれます（スライダーは指を離すまでが 1 手順）</li>
       <li>「マップに適応」や時間＋空間の塗りのように時間マップと空間マップを一度に書き換えた操作は、1 回で 2 枚とも戻ります</li>
@@ -383,7 +431,7 @@
 <div class="pair">
   <div class="pt">
     <h4>範囲指定 — 四角の中だけを編集する</h4>
-    <p>マップの右上（余白があればマップの下）の<strong>範囲指定</strong><img class="ui" src="icons/edit_region.svg" alt="">を押してからマップをドラッグすると、その四角の中だけに描画・生成・塗りつぶし・ブラー・ガンマ・ノイズ・反転が効きます（四角は緑の破線で示し、効かない側を少し暗くします）。</p>
+    <p>マップの右上（余白があればマップの下）の<span class="num">8</span><strong>範囲指定</strong><img class="ui" src="icons/edit_region.svg" alt="">を押してからマップをドラッグすると、その四角の中だけに描画・生成・塗りつぶし・ブラー・ガンマ・ノイズ・反転が効きます（四角は緑の破線で示し、効かない側を少し暗くします）。</p>
     <ul>
       <li>塗りつぶしのグラデーションは四角の端から端までになるので、部分ごとに違うグラデーションを置けます</li>
       <li>隣の<strong>内外</strong><img class="ui" src="icons/edit_region_swap.svg" alt="">で四角の外側に切り替えられ、範囲指定をもう一度押すと解除します</li>
@@ -398,7 +446,7 @@
 <div class="pair">
   <div class="pt">
     <h4>表示切替 — 並べるビューを選ぶ</h4>
-    <p>右上の<strong>表示切替</strong><img class="ui" src="icons/layout.svg" alt="">で、並べるビューを選べます。<strong>入力映像・マップ・出力映像・立体グラフ・2次元グラフ</strong>から選ぶと、出力映像がいちばん上、編集中のマップがその次に並び、行と列は画面の形に合わせて自動で決まります（最初は出力映像とマップ。iPhone は道具を出している間 4 つまで）。</p>
+    <p>右上の<span class="num">4</span><strong>表示切替</strong><img class="ui" src="icons/layout.svg" alt="">で、並べるビュー<span class="num">6</span>を選べます。<strong>入力映像・マップ・出力映像・立体グラフ・2次元グラフ</strong>から選ぶと、出力映像がいちばん上、編集中のマップがその次に並び、行と列は画面の形に合わせて自動で決まります（最初は出力映像とマップ。iPhone は道具を出している間 4 つまで）。</p>
     <p>立体グラフを並べれば、描きながら面の変化を確かめられます。</p>
     <ul>
       <li><strong>マップを出力映像に重ねる</strong> — オンにすると、映像の上にマップを薄く重ねて描けます</li>
@@ -424,10 +472,10 @@
 <div class="pair">
   <div class="pt">
     <h4>編集対象 — どのマップを編集するか</h4>
-    <p>左上の<strong>編集対象</strong>では、時間マップかレートマップのどちらかと、空間マップを一緒に選べます。空間マップをすでに編集していれば、最初から 2 枚で開きます。</p>
+    <p>左上の<span class="num">1</span><strong>編集対象</strong>では、時間マップかレートマップのどちらかと、空間マップを一緒に選べます。空間マップをすでに編集していれば、最初から 2 枚で開きます。</p>
     <ul>
       <li>名前の左の緑の丸がいま編集しているマップの印です。2 枚を選ぶと丸が 2 つ重なり、いま編集しているほうが手前に来ます</li>
-      <li>並べたビューでは、緑の札と緑の枠が編集中のマップです</li>
+      <li>並べたビューでは、緑の札と緑の枠が編集中のマップ<span class="num">7</span>です</li>
       <li><strong>iPhone</strong> — 2 枚が 1 つのビューにまとまり、マップの右上の<strong>「時間｜空間」</strong>で切り替えます（ビューが小さくても出ています）</li>
       <li><strong>iPad と Mac</strong> — 2 枚が並び、もう一方のマップか名前の札を押すとそちらに切り替わります</li>
     </ul>
@@ -443,7 +491,7 @@
 
 <h4>そのほか</h4>
 <ul>
-  <li>上の段の<strong>パラメータ</strong><img class="ui" src="icons/map_gear.svg" alt="">と<strong>サウンド</strong><img class="ui" src="icons/sound.svg" alt="">は、適用パラメータと音の設定を開きます</li>
+  <li>上の段の<span class="num">2</span><strong>パラメータ</strong><img class="ui" src="icons/map_gear.svg" alt="">と<span class="num">3</span><strong>サウンド</strong><img class="ui" src="icons/sound.svg" alt="">は、適用パラメータと音の設定を開きます</li>
   <li>HDMI などで外部ディスプレイをつないでいる間は、表示切替の左に<strong>外部表示</strong>が出て、外に映すものを選べます</li>
   <li>マップの赤い線（再生位置）は、マップの外に少しはみ出しています。はみ出した所をつかんで動かすと、描く操作と混ざらずに再生位置を動かせます</li>
   <li>トップ画面のマップの名前は、時間系と空間の両方を編集していると「時間＋空間」になり、いま見えているほうが明るく出ます</li>
