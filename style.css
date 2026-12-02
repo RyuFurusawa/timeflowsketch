@@ -198,7 +198,7 @@ h4.ich::before { display:none; }
 .modes3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; margin:16px 0; }
 .modes3 figure { margin:0; }
 .modes3 .mode h4 { margin-top:0; }
-.modes3 img.slit { display:block; width:100%; height:auto; max-width:none; margin:0 0 10px; border:0; border-radius:0; background:#fff; }
+.modes3 img.slit { display:block; width:100%; height:auto; max-width:none; margin:0 0 10px; border:0; border-radius:0; background:none; }
 .modes3 p { margin:.4em 0; }
 .tkey { white-space:nowrap; }
 .tkey i { display:inline-block; width:4.5em; height:.4em; margin:0 .5em; vertical-align:.2em; background:linear-gradient(90deg, #00e100, #808000, #ff0000); }
