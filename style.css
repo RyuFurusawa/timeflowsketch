@@ -191,9 +191,18 @@ ol.legend li::marker { color:#ff5c38; font-weight:700; }
 @media (max-width:560px) { ol.legend { columns:1; } }
 
 /* 3 つのマップ（冊子 5 ページと同じ並び） */
-.mapno { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; margin-right:.4em; border-radius:6px;
-  background:var(--fg); color:var(--bg); font-size:.85em; font-weight:800; vertical-align:.08em; }
-h4:has(.mapno)::before { display:none; }
+/* 見出しに添えるマップ・適用モードのアイコン（アプリと同じ記号。tools/make_map_icons.py） */
+img.hic { display:inline-block; height:1.9em; width:auto; margin:0 .45em 0 0; vertical-align:-.55em; border:0; max-width:none; }
+h4.ich::before { display:none; }
+/* 適用モード: スリットの線の図を 3 つ並べる */
+.modes3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; margin:16px 0; }
+.modes3 figure { margin:0; }
+.modes3 .mode h4 { margin-top:0; }
+.modes3 img.slit { display:block; width:100%; height:auto; max-width:none; margin:0 0 10px; border:0; border-radius:0; background:#fff; }
+.modes3 p { margin:.4em 0; }
+.tkey { white-space:nowrap; }
+.tkey i { display:inline-block; width:4.5em; height:.4em; margin:0 .5em; vertical-align:.2em; background:linear-gradient(90deg, #00e100, #808000, #ff0000); }
+@media (max-width:640px) { .modes3 { grid-template-columns:1fr; } .modes3 img.slit { max-width:320px; } }
 p.ex { padding:10px 14px; border-radius:10px; background:rgba(128,128,128,.09); }
 .exlab { display:inline-block; margin-right:.6em; padding:0 .6em; border-radius:999px; background:var(--fg); color:var(--bg); font-size:.78em; font-weight:700; }
 p.or { margin:6px 0; text-align:center; color:var(--muted); font-weight:700; letter-spacing:.2em; }

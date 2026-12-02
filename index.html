@@ -41,10 +41,10 @@
 </ul>
 <h3>描いた時間の効かせ方</h3>
 <ul>
-  <li><strong>適用モード</strong> — 縦・横の帯ごとに効かせる「縦/横スリット」と、画素ごとに効かせる「サーフェス」</li>
-  <li><strong>時間マップ</strong> — 明るさが「映像のどの瞬間か」を決める。黒＝最初のほう、白＝最後のほう</li>
-  <li><strong>レートマップ</strong> — 明るさが「再生の速さ」を決める。逆再生から早送りまで</li>
-  <li><strong>空間マップ</strong> — 明るさが「画面のどの位置から絵を取ってくるか」を決める</li>
+  <li><strong>適用モード</strong> — 縦・横の帯ごとに効かせる<img class="ui" src="icons/mode_v.svg" alt="">「縦スリット」と<img class="ui" src="icons/mode_h.svg" alt="">「横スリット」、画素ごとに効かせる<img class="ui" src="icons/mode_s.svg" alt="">「サーフェス」</li>
+  <li><img class="ui" src="icons/map_time.svg" alt=""><strong>時間マップ</strong> — 明るさが「映像のどの瞬間か」を決める。黒＝最初のほう、白＝最後のほう</li>
+  <li><img class="ui" src="icons/map_rate.svg" alt=""><strong>レートマップ</strong> — 明るさが「再生の速さ」を決める。逆再生から早送りまで</li>
+  <li><img class="ui" src="icons/map_space.svg" alt=""><strong>空間マップ</strong> — 明るさが「画面のどの位置から絵を取ってくるか」を決める</li>
 </ul>
 <h3>確かめる</h3>
 <ul>
@@ -215,18 +215,18 @@
 <h3 class="sub">3 つのマップ</h3>
 
 <p class="s">
-時間マップとレートマップは、<strong>どちらか一方</strong>を編集します。空間マップは、そのどちらとも一緒に選べます。
+<img class="ui" src="icons/map_time.svg" alt="">時間マップと<img class="ui" src="icons/map_rate.svg" alt="">レートマップは、<strong>どちらか一方</strong>を編集します。<img class="ui" src="icons/map_space.svg" alt="">空間マップは、そのどちらとも一緒に選べます。
 空間マップは複雑になりやすいので、慣れてから編集してみるとよいでしょう。
 </p>
 <p class="s">いまの設定での意味はツールの上に表示され、映像に結果がその場で反映されるので、描きながら確かめられます。</p>
 
 <div class="pair">
   <div class="pt">
-    <h4><span class="mapno">1</span>時間マップ — どの瞬間を映すか</h4>
+    <h4 class="ich"><img class="hic" src="icons/map_time.svg" alt="">時間マップ — どの瞬間を映すか</h4>
     <p><strong>黒＝素材の始まり、白＝終わり</strong>。使う長さは、入力映像の下のバー（使用範囲）で決めます。</p>
-    <p>起動時は時間マップ・縦スリットです。最初のマップは上が黒・下が白のグラデーションで、これが通常の再生です。マップの縦方向が出力の時間なので、描いたところは赤い線がそこを通るときに、その列が映す瞬間を変えます。</p>
+    <p>起動時は時間マップ・<img class="ui" src="icons/mode_v.svg" alt="">縦スリットです。最初のマップは上が黒・下が白のグラデーションで、これが通常の再生です。マップの縦方向が出力の時間なので、描いたところは赤い線がそこを通るときに、その列が映す瞬間を変えます。</p>
     <p class="ex"><span class="exlab">操作例</span><strong>塗りつぶしの左→右</strong><br>
-    縦スリットで、マップの左下の塗りつぶし（ペンキの缶）から<strong>左→右</strong>を選んだところ。左の列ほど素材の始まり、右の列ほど終わりの瞬間が映り、14 秒のあいだ歩いた猫が、横に長く伸びた 1 枚の絵になります。この形は出力が動かないので、メニューは「<strong>静止画書き出し</strong>」になります。</p>
+    <img class="ui" src="icons/mode_v.svg" alt="">縦スリットで、マップの左下の塗りつぶし（ペンキの缶）から<strong>左→右</strong>を選んだところ。左の列ほど素材の始まり、右の列ほど終わりの瞬間が映り、14 秒のあいだ歩いた猫が、横に長く伸びた 1 枚の絵になります。この形は出力が動かないので、メニューは「<strong>静止画書き出し</strong>」になります。</p>
   </div>
   <figure class="clip tall"><img src="shots/maps/ja/ex_time.jpg" width="506" height="1099" alt="左→右のグラデーションの時間マップと、横に長く伸びた猫の出力映像" loading="lazy"><figcaption>塗りつぶしの左→右</figcaption></figure>
 </div>
@@ -235,11 +235,11 @@
 
 <div class="pair">
   <div class="pt">
-    <h4><span class="mapno">2</span>レートマップ — どの速さで進むか</h4>
+    <h4 class="ich"><img class="hic" src="icons/map_rate.svg" alt="">レートマップ — どの速さで進むか</h4>
     <p><strong>黒＝停止（0）、グレー＝半分の速さ（0.5）、白＝順再生（1.0）</strong>（既定の設定のとき）。</p>
     <p>「パラメータ」のパネルの右上の「逆再生あり」を押すと、黒が逆再生、グレーが停止、白が順再生になり、「既定に戻す」で元に戻ります。</p>
     <p class="ex"><span class="exlab">操作例</span><strong>描いたところだけ時間が進む</strong><br>
-    サーフェスで、塗りつぶしの<strong>黒一色</strong>にすると、映像は止まります。その上から<strong>描画</strong>の白（強さ最大）で描くと、描いたところだけ時間が進みます。最後に<strong>ブラー</strong>でぼかすと、境目がなだらかになり、画面全体になじみます。</p>
+    <img class="ui" src="icons/mode_s.svg" alt="">サーフェスで、塗りつぶしの<strong>黒一色</strong>にすると、映像は止まります。その上から<strong>描画</strong>の白（強さ最大）で描くと、描いたところだけ時間が進みます。最後に<strong>ブラー</strong>でぼかすと、境目がなだらかになり、画面全体になじみます。</p>
   </div>
   <figure class="clip seq">
     <div class="seqgrid">
@@ -254,10 +254,10 @@
 
 <div class="pair">
   <div class="pt">
-    <h4><span class="mapno">3</span>空間マップ — 画面のどの位置から絵を取るか</h4>
-    <p>時間マップ・レートマップの<strong>どちらとも一緒に</strong>選べます。</p>
+    <h4 class="ich"><img class="hic" src="icons/map_space.svg" alt="">空間マップ — 画面のどの位置から絵を取るか</h4>
+    <p><img class="ui" src="icons/map_time.svg" alt="">時間マップ・<img class="ui" src="icons/map_rate.svg" alt="">レートマップの<strong>どちらとも一緒に</strong>選べます。明るさを「画面のどこから映像を取ってくるか」として扱う、補助的なマップです。やめるときは編集方法のメニューの「デフォルトの状態に戻す」を選びます。</p>
     <p class="ex"><span class="exlab">操作例</span><strong>首を伸ばす</strong><br>
-    横スリットで、<strong>切り分け</strong>の<strong>直線</strong>で顎のすぐ下を切り、下側（体）を下へドラッグして「確定」。首のあたりの行が引き伸ばされ、首が伸びます。</p>
+    <img class="ui" src="icons/mode_h.svg" alt="">横スリットで、<strong>切り分け</strong>の<strong>直線</strong>で顎のすぐ下を切り、下側（体）を下へドラッグして「確定」。首のあたりの行が引き伸ばされ、首が伸びます。</p>
     <p>線は<strong>自由曲線</strong>・<strong>直線</strong>・<strong>多角形</strong>から選べます。切ったあとは、角のつまみで変形、2 本指で拡大・縮小もできます。戻すときは、塗りつぶしの<strong>上→下</strong>を押します。</p>
   </div>
   <figure class="clip tall"><img src="shots/maps/ja/ex_space.jpg" width="506" height="1099" alt="切り分けで顎の下を切って下へずらした空間マップと、首が伸びた出力映像" loading="lazy"><figcaption>切り分けで首を伸ばす</figcaption></figure>
@@ -266,18 +266,41 @@
 <p class="note">塗りつぶしで形を決めてから、上から描き足すのが早道です。別の動画を読み込んでも、編集したマップは保たれます。</p>
 
 <h3 class="sub" id="modes">適用モード</h3>
-<table>
-  <tr><th>サーフェス</th><td>画素ごとに時刻をずらします。描いた形がそのまま時間のゆがみになる、いちばん直感的なモードです。</td></tr>
-  <tr><th>縦スリット</th><td>画面の縦の帯ごとに違う時刻を割り当てます。マップの縦方向が出力の時間、横方向が画面の位置に対応します。</td></tr>
-  <tr><th>横スリット</th><td>縦スリットの向きを入れ替えたものです。</td></tr>
-  <tr><th>レート</th><td>明るさを再生の速さとして扱います。逆再生から早送りまで、場所ごとに変えられます。</td></tr>
-  <tr><th>空間マップ</th><td>明るさを「画面のどこから映像を取ってくるか」として扱います。時間マップやレートマップと組み合わせて使う補助的なマップで、やめるときは編集方法のメニューの「デフォルトの状態に戻す」を選びます。</td></tr>
-</table>
+<p class="s">
+同じマップでも、映像への当て方で結果が変わります。図の線や点の 1 つずつが、1 つの時刻です（<span class="tkey">前の瞬間<i></i>後の瞬間</span>）。
+</p>
+<div class="modes3">
+  <div class="mode">
+    <h4 class="ich"><img class="hic" src="icons/mode_v.svg" alt="">縦スリット</h4>
+    <img class="slit" src="shots/modes/slit_v.jpg" width="640" height="490" alt="猫のコマに、左から右へ緑から赤に変わる縦の線を重ねた図" loading="lazy">
+    <p><strong>縦の帯（列）ごとに違う時刻</strong></p>
+    <p>画面の縦の帯ごとに違う時刻を割り当てます。マップの縦方向が出力の時間、横方向が画面の位置に対応します。</p>
+    <p class="note">通常再生のマップは、上→下</p>
+  </div>
+  <div class="mode">
+    <h4 class="ich"><img class="hic" src="icons/mode_h.svg" alt="">横スリット</h4>
+    <img class="slit" src="shots/modes/slit_h.jpg" width="640" height="490" alt="猫のコマに、上から下へ緑から赤に変わる横の線を重ねた図" loading="lazy">
+    <p><strong>横の帯（行）ごとに違う時刻</strong></p>
+    <p>縦スリットの向きを入れ替えたものです。マップの横方向が出力の時間、縦方向が画面の位置に対応します。</p>
+    <p class="note">通常再生のマップは、左→右</p>
+  </div>
+  <div class="mode">
+    <h4 class="ich"><img class="hic" src="icons/mode_s.svg" alt="">サーフェス</h4>
+    <img class="slit" src="shots/modes/slit_s.jpg" width="640" height="490" alt="猫のコマに、手描きの波のマップどおりに緑から赤へ色づいた点を並べた図" loading="lazy">
+    <p><strong>画素ごとに違う時刻</strong></p>
+    <p>画素ごとに時刻をずらします。描いた形がそのまま時間のゆがみになる、いちばん直感的なモードです。</p>
+    <p class="note">通常再生のマップは、灰一色</p>
+  </div>
+</div>
+<ul>
+  <li><img class="ui" src="icons/map_rate.svg" alt=""><strong>レートマップ</strong>も、同じ 3 つのモードで使えます。明るさを再生の速さとして扱い、逆再生から早送りまで、場所ごとに変えられます</li>
+  <li><img class="ui" src="icons/map_space.svg" alt=""><strong>空間マップ</strong>は、<img class="ui" src="icons/mode_v.svg" alt="">縦か<img class="ui" src="icons/mode_h.svg" alt="">横のスリットで効きます（サーフェスはありません）</li>
+</ul>
 
 <div class="pair">
   <div class="pt">
     <h4>切り替える</h4>
-    <p>編集画面の左上にある「時間マップ・縦スリット」などの表示をタップすると、マップの種類と適用モードをまとめて切り替えられます（起動時は時間マップ・縦スリットです）。</p>
+    <p>編集画面の左上にある「<img class="ui" src="icons/map_time.svg" alt="">時間マップ・縦スリット」などの表示をタップすると、マップの種類と適用モードをまとめて切り替えられます（起動時は時間マップ・縦スリットです）。</p>
     <h4>パラメータとサウンドの i</h4>
     <p>上の段の「パラメータ」<img class="ui" src="icons/map_gear.svg" alt="">と「サウンド」<img class="ui" src="icons/sound.svg" alt="">の各項目にも <strong>i</strong> ボタンがあり、いまのモードでの意味を確かめられます。</p>
   </div>
@@ -466,9 +489,9 @@
 <div class="pair">
   <div class="pt">
     <h4>編集対象 — どのマップを編集するか</h4>
-    <p>左上の<span class="num">1</span><strong>編集対象</strong>では、時間マップかレートマップのどちらかと、空間マップを一緒に選べます。空間マップをすでに編集していれば、最初から 2 枚で開きます。</p>
+    <p>左上の<span class="num">1</span><strong>編集対象</strong>では、<img class="ui" src="icons/map_time.svg" alt="">時間マップか<img class="ui" src="icons/map_rate.svg" alt="">レートマップのどちらかと、<img class="ui" src="icons/map_space.svg" alt="">空間マップを一緒に選べます。空間マップをすでに編集していれば、最初から 2 枚で開きます。</p>
     <ul>
-      <li>名前の左の緑の丸がいま編集しているマップの印です。2 枚を選ぶと丸が 2 つ重なり、いま編集しているほうが手前に来ます</li>
+      <li>名前の左の緑の丸（中の記号がマップの種類）がいま編集しているマップの印です。2 枚を選ぶと丸が 2 つ重なり、いま編集しているほうが手前に来ます</li>
       <li>並べたビューでは、緑の札と緑の枠が編集中のマップ<span class="num">7</span>です</li>
       <li><strong>iPhone</strong> — 2 枚が 1 つのビューにまとまり、マップの右上の<strong>「時間｜空間」</strong>で切り替えます（ビューが小さくても出ています）</li>
       <li><strong>iPad と Mac</strong> — 2 枚が並び、もう一方のマップか名前の札を押すとそちらに切り替わります</li>
@@ -739,12 +762,12 @@ App Store に新しいバージョンが出ていると、起動したときに�
 直近の数秒（既定は 8 秒）を、端末の中にためつづけます。マップの明るさは「どれだけ前か」を表し、<strong>白＝いま、黒＝過去</strong>です。
 </p>
 <p class="s">
-時間マップのサーフェスなら、描いた場所だけ過去の映像が映ります。立体グラフでは、いまが 0 で、過去へ向かってマイナスの秒数が並びます。
+<img class="ui" src="icons/map_time.svg" alt="">時間マップの<img class="ui" src="icons/mode_s.svg" alt="">サーフェスなら、描いた場所だけ過去の映像が映ります。立体グラフでは、いまが 0 で、過去へ向かってマイナスの秒数が並びます。
 </p>
 
 <h4>レートマップ</h4>
 <p class="s">
-<strong>レートマップ</strong>は、速さが 0（停止）〜1（順再生）の範囲で使えます。黒く塗った場所は止まった絵が残り続け、グレーの場所は少しずつ遅れていきます。
+<img class="ui" src="icons/map_rate.svg" alt=""><strong>レートマップ</strong>は、速さが 0（停止）〜1（順再生）の範囲で使えます。黒く塗った場所は止まった絵が残り続け、グレーの場所は少しずつ遅れていきます。
 </p>
 <ul>
   <li>出力映像の右下の「リフレッシュ」で、全体をいまのフレームにそろえ直します</li>
@@ -911,10 +934,10 @@ thought you knew.
 </ul>
 <h3>How the map is applied</h3>
 <ul>
-  <li><strong>Apply mode</strong> &mdash; Vertical / Horizontal slit works band by band, Surface works pixel by pixel</li>
-  <li><strong>Time map</strong> &mdash; brightness sets which moment of the clip is shown; black is the start, white is the end</li>
-  <li><strong>Rate map</strong> &mdash; brightness sets the playback speed, from reverse to fast forward</li>
-  <li><strong>Space map</strong> &mdash; brightness sets where on screen the picture is taken from</li>
+  <li><strong>Apply mode</strong> &mdash; <img class="ui" src="icons/mode_v.svg" alt="">Vertical / <img class="ui" src="icons/mode_h.svg" alt="">Horizontal slit works band by band, <img class="ui" src="icons/mode_s.svg" alt="">Surface works pixel by pixel</li>
+  <li><img class="ui" src="icons/map_time.svg" alt=""><strong>Time map</strong> &mdash; brightness sets which moment of the clip is shown; black is the start, white is the end</li>
+  <li><img class="ui" src="icons/map_rate.svg" alt=""><strong>Rate map</strong> &mdash; brightness sets the playback speed, from reverse to fast forward</li>
+  <li><img class="ui" src="icons/map_space.svg" alt=""><strong>Space map</strong> &mdash; brightness sets where on screen the picture is taken from</li>
 </ul>
 <h3>Checking what you made</h3>
 <ul>
@@ -1261,8 +1284,8 @@ Two separate choices decide what a grayscale image does to your footage: the <st
 &mdash; what brightness is taken to mean &mdash; and the <strong>mode</strong> &mdash; how the map is laid
 over the picture. Both live behind one label at the top left of the editor, which reads something like
 <strong>Time map</strong> &middot; <strong>Vertical slit</strong> &mdash; the combination a new session starts on. Tap it and a menu opens whose top section is
-headed <strong>Editing</strong> (Time map, Rate map, <strong>Space map</strong>) and whose lower
-section is headed <strong>Modes</strong> &mdash; or <strong>Mode (space uses slits only)</strong> when the space
+headed <strong>Editing</strong> (<img class="ui" src="icons/map_time.svg" alt="">Time map, <img class="ui" src="icons/map_rate.svg" alt="">Rate map, <img class="ui" src="icons/map_space.svg" alt=""><strong>Space map</strong>) and whose lower
+section is headed <strong>Modes</strong> (<img class="ui" src="icons/mode_v.svg" alt="">Vertical slit, <img class="ui" src="icons/mode_h.svg" alt="">Horizontal slit, <img class="ui" src="icons/mode_s.svg" alt="">Surface) &mdash; or <strong>Mode (space uses slits only)</strong> when the space
 map alone is what you are editing. Time and rate are either-or; the space map can be selected with either of them, and the label then reads <strong>Time + Space</strong> or <strong>Rate + Space</strong>.
 </p>
 <p>
@@ -1277,7 +1300,7 @@ Each setting there has an <strong>i</strong> button that opens an explanation wr
 the same control can mean different things in different modes.
 </p>
 
-<h3>Time map &mdash; brightness is a moment</h3>
+<h3><img class="hic" src="icons/map_time.svg" alt="">Time map &mdash; brightness is a moment</h3>
 <p>
 Black points at the beginning of the range in use, white at the end, and every grey in between is a moment in
 between. The caption under the map in the editor always states the current reading: &ldquo;Black is the start
@@ -1309,7 +1332,7 @@ ramp under a vertical slit, <strong>Left &rarr; right</strong> under a horizonta
 pinned to particular moments &mdash; this half of the picture in the past, that half in the present.
 </p>
 
-<h3>Rate map &mdash; brightness is a speed</h3>
+<h3><img class="hic" src="icons/map_rate.svg" alt="">Rate map &mdash; brightness is a speed</h3>
 <p>
 Here brightness sets how fast time runs, not where it is. In the slit modes the app accumulates that speed
 along the output time axis, so the moment shown at any point is the sum of everything before it: change one
@@ -1343,7 +1366,7 @@ and under Surface alike. Reach for a rate map when the interesting question is h
 than which frame it shows: one corner crawling, another racing, a third running backwards.
 </p>
 
-<h3>Space map &mdash; brightness is a place</h3>
+<h3><img class="hic" src="icons/map_space.svg" alt="">Space map &mdash; brightness is a place</h3>
 <p>
 The space map is optional, and it bends space rather than time: brightness says <em>where</em> in the frame to
 take the picture from. It is applied on top of whichever map &mdash; time or rate &mdash; is currently driving
@@ -1367,21 +1390,27 @@ default</strong>: the space map returns to its unedited state and disappears fro
 </p>
 
 <h3>The three modes</h3>
+<p>In these diagrams each line or dot shows one moment (<span class="tkey">earlier<i></i>later</span>).</p>
+<div class="modes3">
+  <figure><img class="slit" src="shots/modes/slit_v.jpg" width="640" height="490" alt="Vertical lines over a frame, green on the left to red on the right" loading="lazy"><figcaption><img class="ui" src="icons/mode_v.svg" alt="">Vertical slit: one moment per column</figcaption></figure>
+  <figure><img class="slit" src="shots/modes/slit_h.jpg" width="640" height="490" alt="Horizontal lines over a frame, green at the top to red at the bottom" loading="lazy"><figcaption><img class="ui" src="icons/mode_h.svg" alt="">Horizontal slit: one moment per row</figcaption></figure>
+  <figure><img class="slit" src="shots/modes/slit_s.jpg" width="640" height="490" alt="Dots over a frame, coloured from green to red by a hand-drawn map" loading="lazy"><figcaption><img class="ui" src="icons/mode_s.svg" alt="">Surface: one moment per pixel</figcaption></figure>
+</div>
 <table>
   <tr>
-    <th>Vertical slit</th>
+    <th><img class="ui" src="icons/mode_v.svg" alt="">Vertical slit</th>
     <td>The map&rsquo;s vertical axis is output time and its horizontal axis is position across the frame.
     Each output column takes its moment from one column of the map, read at the height the playhead has
     reached &mdash; the red line drawn across the map on the main screen. Slit modes take the nearest source
     frame rather than blending two, which keeps thinned-out frames from ghosting together.</td>
   </tr>
   <tr>
-    <th>Horizontal slit</th>
+    <th><img class="ui" src="icons/mode_h.svg" alt="">Horizontal slit</th>
     <td>The same idea with the axes swapped: the map&rsquo;s horizontal axis is output time, its vertical axis
     is position down the frame, and the red line sweeps left to right.</td>
   </tr>
   <tr>
-    <th>Surface</th>
+    <th><img class="ui" src="icons/mode_s.svg" alt="">Surface</th>
     <td>No time axis at all. The map lies directly over the picture and every pixel is shifted in time
     independently, the whole image at once, on every output frame. The shape you draw becomes the distortion
     in time directly, which makes it the easiest mode to read. Surface blends between neighbouring frames
