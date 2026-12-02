@@ -11,9 +11,20 @@ body {
 .wrap { max-width:720px; margin:0 auto; padding:56px 0 96px; }
 header { border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:40px; }
 .icon { width:96px; height:96px; border-radius:22px; display:block; margin-bottom:20px; }
-h1 { font-size:1.75rem; margin:0 0 6px; letter-spacing:-.01em; }
-h2 { font-size:1.6rem; line-height:1.35; margin:72px 0 18px; padding:0 0 10px; border-bottom:2px solid var(--line); letter-spacing:-.01em; }
-h3 { font-size:1.25rem; line-height:1.4; margin:52px 0 12px; padding-left:12px; border-left:4px solid currentColor; }
+/* ── 文字の設計 ──
+   本文 1rem を基準に、見出しは 4 段（h1 > h2 > h3 > h4）。
+   段ごとに「大きさ・太さ・飾り・上の余白」を全部変えて、どの階層かが一目で分かるようにする。
+   見出しの上は広く、下は狭く（見出しはその下の本文とひと組に見せる）。
+   h1 2.1rem  アプリ名
+   h2 1.85rem 章（「基本の使い方」など）  極太・下に濃い線
+   h3 1.4rem  節（「1. 画面の見かた」など） 太字・左に太い縦線
+   h4 1.15rem 項（「トップ画面は 3 段」など） 太字・頭に小さな四角
+   本文 1rem / 図の説明 .82rem（薄い色） */
+h1, h2, h3, h4 { line-height:1.4; letter-spacing:.01em; }
+h1 { font-size:2.1rem; font-weight:800; margin:0 0 6px; letter-spacing:-.01em; }
+h2 { font-size:1.85rem; font-weight:800; margin:96px 0 24px; padding:0 0 12px; border-bottom:3px solid var(--fg); letter-spacing:0; }
+h3 { font-size:1.4rem; font-weight:700; margin:64px 0 16px; padding:2px 0 2px 14px; border-left:6px solid var(--fg); }
+h2 + h3 { margin-top:32px; }
 .lede { color:var(--muted); margin:0; }
 table { border-collapse:collapse; width:100%; margin:16px 0; font-size:.95rem; }
 th,td { border-bottom:1px solid var(--line); padding:10px 12px 10px 0; text-align:left; vertical-align:top; }
@@ -35,7 +46,7 @@ figure img {
 }
 /* 説明に要る範囲だけを切り抜いた画像。実機の幅に近い大きさで見せる */
 figure.crop img { max-width:480px; }
-figcaption { color:var(--muted); font-size:.85rem; margin-top:10px; }
+figcaption { color:var(--muted); font-size:.82rem; margin-top:10px; line-height:1.55; }
 @media (max-width:640px) {
   figure img, figure.crop img { max-width:100%; }
 }
@@ -89,7 +100,7 @@ aside.toc { display:none; }
   aside.toc li a { display:block; padding:5px 0 5px 14px; margin-left:-1px; border-left:2px solid transparent; }
   aside.toc li a.on { color:var(--fg); font-weight:600; border-left-color:var(--fg); }
   /* 見出しへ飛んだとき、上に少し余白を残す */
-  h1[id], h2[id] { scroll-margin-top:24px; }
+  h1[id], h2[id], h3[id] { scroll-margin-top:24px; }
   /* 本文が広くなった分、縦長の画面写真も少し大きく */
   figure img { max-width:340px; }
   /* 案内図は画面の高さに収める（幅いっぱいだと縦に画面からはみ出す） */
@@ -114,12 +125,18 @@ aside.toc { display:none; }
 }
 
 /* ── 文章と切り抜きの組（左に文章・右に画像。狭い画面では文章の下に画像） ── */
-h4 { font-size:1.02rem; margin:30px 0 6px; }
-h3 + h4, h3 + .pair, h3 + figure.guide { margin-top:16px; }
-.pair { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:10px 28px; align-items:start; margin:18px 0 26px; }
+h4 { font-size:1.15rem; font-weight:700; margin:44px 0 8px; }
+h4::before { content:""; display:inline-block; width:.55em; height:.55em; margin-right:.5em; vertical-align:.12em;
+  background:var(--fg); border-radius:2px; }
+h3 + h4, h3 + .pair, h3 + figure.guide { margin-top:20px; }
+/* 本文：段落の間を少し空け、見出しとの差を出すため本文は太さを変えない */
+p { margin:0 0 1em; }
+.pair { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:10px 28px; align-items:start; margin:40px 0 32px; }
+h4 + .pair, p + .pair:has(> .pt > :first-child:not(h4)) { margin-top:18px; }
 .pair > .pt > :first-child { margin-top:0; }
 .pair > .pt > :last-child { margin-bottom:0; }
 .pair > .pt h4 { margin-top:0; }
+.pair > .pt h4 + * { margin-top:0; }
 .pair > .ps { display:grid; gap:14px; }
 figure.clip { margin:4px 0 0; }
 figure.clip img { width:100%; max-width:none; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:10px; }
